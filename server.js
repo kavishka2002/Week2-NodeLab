@@ -12,7 +12,6 @@ app.get('/', (req, res) => {
   res.status(200).json({ message: 'Node.js Express Server Running' });
 });
 
-
 app.get('/api/users', (req, res) => {
   res.status(200).json(users);
 });
@@ -28,6 +27,7 @@ app.get('/api/users/:id', (req, res) => {
 
   res.status(200).json(user);
 });
+
 
 app.post('/api/users', (req, res) => {
   const { name, age, email } = req.body;
@@ -47,7 +47,6 @@ app.post('/api/users', (req, res) => {
   });
 });
 
-
 app.put('/api/users/:id', (req, res) => {
   const userId = parseInt(req.params.id, 10);
   const user = users.find((item) => item.id === userId);
@@ -64,7 +63,6 @@ app.put('/api/users/:id', (req, res) => {
 
   res.status(200).json(user);
 });
-
 
 app.delete('/api/users/:id', (req, res) => {
   const userId = parseInt(req.params.id, 10);
@@ -84,7 +82,6 @@ app.use((err, req, res, next) => {
   console.error(err);
   res.status(500).json({ message: 'Internal Server Error' });
 });
-
 
 const PORT = 3000;
 app.listen(PORT, () => {
