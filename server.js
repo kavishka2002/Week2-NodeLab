@@ -12,12 +12,12 @@ app.get('/', (req, res) => {
   res.status(200).json({ message: 'Node.js Express Server Running' });
 });
 
-
+// Get all users
 app.get('/api/users', (req, res) => {
   res.status(200).json(users);
 });
 
-
+// Get a user by id
 app.get('/api/users/:id', (req, res) => {
   const userId = parseInt(req.params.id, 10);
   const user = users.find((item) => item.id === userId);
@@ -29,6 +29,7 @@ app.get('/api/users/:id', (req, res) => {
   res.status(200).json(user);
 });
 
+// Add a new user
 app.post('/api/users', (req, res) => {
   const { name, age, email } = req.body;
 
@@ -47,7 +48,7 @@ app.post('/api/users', (req, res) => {
   });
 });
 
-
+// Update an existing user by id
 app.put('/api/users/:id', (req, res) => {
   const userId = parseInt(req.params.id, 10);
   const user = users.find((item) => item.id === userId);
@@ -65,7 +66,7 @@ app.put('/api/users/:id', (req, res) => {
   res.status(200).json(user);
 });
 
-
+// Delete a user by id
 app.delete('/api/users/:id', (req, res) => {
   const userId = parseInt(req.params.id, 10);
   const index = users.findIndex((item) => item.id === userId);
@@ -79,13 +80,13 @@ app.delete('/api/users/:id', (req, res) => {
   res.status(200).json({ message: 'User Deleted Successfully' });
 });
 
-
+// Handle unexpected server errors
 app.use((err, req, res, next) => {
   console.error(err);
   res.status(500).json({ message: 'Internal Server Error' });
 });
 
-
+// Start the server on port 3000
 const PORT = 3000;
 app.listen(PORT, () => {
   console.log('Server running at http://localhost:3000');
